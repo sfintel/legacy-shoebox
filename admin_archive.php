@@ -210,6 +210,8 @@ require_admin_page();
           <div class="form-row"><label for="timelineNote">Note (optional)</label><textarea id="timelineNote" name="note" rows="2"></textarea></div>
           <div class="form-row"><label for="timelineHistDate">Externally-documented date (optional)</label><input type="text" id="timelineHistDate" name="historical_date" placeholder="kept alongside, never replacing, the date above"></div>
           <div class="form-row"><label for="timelineHistSource">Source for that date (optional)</label><input type="text" id="timelineHistSource" name="historical_source"></div>
+          <div class="form-row"><label for="timelineDisputedDate">Disputed date (optional)</label><input type="text" id="timelineDisputedDate" name="disputed_date" placeholder="another credible source's conflicting date — shown alongside as a dispute"></div>
+          <div class="form-row"><label for="timelineDisputedSource">Source for the disputed date (optional)</label><input type="text" id="timelineDisputedSource" name="disputed_source"></div>
           <div class="form-row"><label for="timelineSourceNote">Source note</label><input type="text" id="timelineSourceNote" name="source_note"></div>
           <div class="form-row"><label for="timelineCitation">Citation (optional)</label><input type="text" id="timelineCitation" name="citation"></div>
           <p class="form-error" id="timelineFormError" role="alert" style="display:none;"></p>

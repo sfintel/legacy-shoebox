@@ -31,6 +31,22 @@ declare(strict_types=1);
 function migrations_steps(): array
 {
     return [
+        '2.12.0' => [
+            'description' => 'Timeline entries can now record a disputed date: a second, credible documented date that conflicts with the existing one (new timeline_entries.disputed_date / disputed_source columns). The Timeline tab shows both dates, each with its source, under a "Date disputed" label instead of silently picking one, and the Ask tab sees both',
+            'db' => static function (PDO $pdo): void {
+                foreach (['disputed_date' => 'VARCHAR(100) NULL AFTER historical_source', 'disputed_source' => 'TEXT NULL AFTER disputed_date'] as $col => $def) {
+                    $stmt = $pdo->prepare(
+                        "SELECT COUNT(*) FROM information_schema.columns
+                         WHERE table_schema = DATABASE() AND table_name = 'timeline_entries' AND column_name = ?"
+                    );
+                    $stmt->execute([$col]);
+                    if ((int) $stmt->fetchColumn() === 0) {
+                        $pdo->exec("ALTER TABLE timeline_entries ADD COLUMN $col $def");
+                    }
+                }
+            },
+            'env' => [],
+        ],
         '2.11.0' => [
             'description' => 'Video items on the Content page can now have a custom thumbnail: scrub the video and capture a frame, instead of always using the Media tab\'s browser-generated first-frame heuristic. Also: the Media tab gains a Thumbnails/Table view toggle. New content_items.thumbnail_file_name column; captured frames stored as JPEGs under ARCHIVE_ROOT/uploads/thumbnails/, served by new api/thumbnail.php',
             'db' => static function (PDO $pdo): void {

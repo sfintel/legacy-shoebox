@@ -517,6 +517,12 @@ CREATE TABLE IF NOT EXISTS timeline_entries (
   note              TEXT         NULL,
   historical_date   VARCHAR(100) NULL,
   historical_source TEXT         NULL,
+  -- A second, credible documented date that conflicts with
+  -- historical_date (or with date_label when there is none) — set when
+  -- sources genuinely disagree, so the Timeline shows the dispute
+  -- instead of silently picking one. Added in 2.12.0.
+  disputed_date     VARCHAR(100) NULL,
+  disputed_source   TEXT         NULL,
   citation          TEXT         NULL,
   created_at        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP,
   updated_at        DATETIME     NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,

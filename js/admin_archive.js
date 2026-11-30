@@ -324,6 +324,8 @@
       note: document.getElementById("timelineNote").value,
       historical_date: document.getElementById("timelineHistDate").value,
       historical_source: document.getElementById("timelineHistSource").value,
+      disputed_date: document.getElementById("timelineDisputedDate").value,
+      disputed_source: document.getElementById("timelineDisputedSource").value,
       source_note: document.getElementById("timelineSourceNote").value,
       citation: document.getElementById("timelineCitation").value,
     }),
@@ -332,7 +334,7 @@
         ${i > 0 ? `<button data-id="${t.id}" data-action="move-up" title="Move up">↑</button>` : ""}
         ${i < total - 1 ? `<button data-id="${t.id}" data-action="move-down" title="Move down">↓</button>` : ""}
       </div></td>
-      <td>${esc(t.dateLabel)}</td>
+      <td>${esc(t.dateLabel)}${t.disputedDate ? ` <span class="pill" title="Disputed: ${esc(t.disputedDate)}">disputed</span>` : ""}</td>
       <td>${esc(truncate(t.event, 80))}</td>
       <td>${esc(t.confidence)}</td>
       <td><div class="admin-actions">
@@ -355,6 +357,8 @@
         <div class="form-row"><label>Note</label><textarea class="e-note" rows="2">${esc(t.note)}</textarea></div>
         <div class="form-row"><label>Externally-documented date</label><input type="text" class="e-historical_date" value="${esc(t.historicalDate)}"></div>
         <div class="form-row"><label>Source for that date</label><input type="text" class="e-historical_source" value="${esc(t.historicalSource)}"></div>
+        <div class="form-row"><label>Disputed date (a credible source's conflicting date)</label><input type="text" class="e-disputed_date" value="${esc(t.disputedDate)}"></div>
+        <div class="form-row"><label>Source for the disputed date</label><input type="text" class="e-disputed_source" value="${esc(t.disputedSource)}"></div>
         <div class="form-row"><label>Source note</label><input type="text" class="e-source_note" value="${esc(t.sourceNote)}"></div>
         <div class="form-row"><label>Citation</label><input type="text" class="e-citation" value="${esc(t.citation)}"></div>
         <div style="display:flex; gap:8px;"><button type="button" class="btn-primary save-edit">Save</button><button type="button" class="cancel-edit">Cancel</button></div>
@@ -368,6 +372,8 @@
       note: row.querySelector(".e-note").value,
       historical_date: row.querySelector(".e-historical_date").value,
       historical_source: row.querySelector(".e-historical_source").value,
+      disputed_date: row.querySelector(".e-disputed_date").value,
+      disputed_source: row.querySelector(".e-disputed_source").value,
       source_note: row.querySelector(".e-source_note").value,
       citation: row.querySelector(".e-citation").value,
     }),

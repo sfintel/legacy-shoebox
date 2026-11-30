@@ -1,4 +1,4 @@
-const CACHE_NAME = "app-lamp-v8";
+const CACHE_NAME = "app-lamp-v9";
 const APP_SHELL = [
   "/",
   "/login.php",

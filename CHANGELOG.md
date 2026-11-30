@@ -14,6 +14,26 @@ why `sql/schema.sql` alone isn't enough to pick those up automatically.
 
 Nothing yet.
 
+## [2.12.0] — 2026-11-30
+
+### Added
+- Timeline entries can record a **disputed date**: a second, credible
+  documented date that conflicts with the one already recorded, plus its
+  source. The Timeline tab then shows both dates in the heading with a
+  "Date disputed" label, and lists each date with its source (and the
+  testimony's own date) instead of silently picking one. Timeline search
+  also matches documented and disputed dates. Edit it on Archive → Timeline
+  ("Disputed date" / "Source for the disputed date"); the admin list marks
+  disputed entries. The Ask tab sees both dates.
+
+### Database changes
+- New nullable columns `timeline_entries.disputed_date` (VARCHAR(100)) and
+  `timeline_entries.disputed_source` (TEXT). Added automatically by
+  `upgrade.sh` / `upgrade.php`.
+
+### Environment changes
+- None.
+
 ## [2.11.6] — 2026-11-17
 
 ### Security

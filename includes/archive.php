@@ -587,6 +587,9 @@ function archive_timeline_entry_public(array $row): array
         'note' => $row['note'],
         'historical_date' => $row['historical_date'],
         'historical_source' => $row['historical_source'],
+        // `?? null`: deploy-before-upgrade window, same as thumbnail_file_name.
+        'disputed_date' => $row['disputed_date'] ?? null,
+        'disputed_source' => $row['disputed_source'] ?? null,
         'citation' => $row['citation'],
         'relatedContent' => archive_content_links_public('timeline', $row['id'], (string) $row['event'], $row['note'] !== null ? (string) $row['note'] : null),
     ];
@@ -938,8 +941,8 @@ function archive_timeline_create(array $fields): array
     $maxOrder = (int) $stmt->fetchColumn();
     $id = make_uuid();
     $stmt = db()->prepare(
-        'INSERT INTO timeline_entries (id, subject_id, sort_order, date_label, event, source_note, confidence, note, historical_date, historical_source, citation)
-         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
+        'INSERT INTO timeline_entries (id, subject_id, sort_order, date_label, event, source_note, confidence, note, historical_date, historical_source, disputed_date, disputed_source, citation)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)'
     );
     $stmt->execute([
         $id,
@@ -952,6 +955,8 @@ function archive_timeline_create(array $fields): array
         archive_trim_or_null($fields['note'] ?? null),
         archive_trim_or_null($fields['historical_date'] ?? null),
         archive_trim_or_null($fields['historical_source'] ?? null),
+        archive_trim_or_null($fields['disputed_date'] ?? null),
+        archive_trim_or_null($fields['disputed_source'] ?? null),
         archive_trim_or_null($fields['citation'] ?? null),
     ]);
     return archive_timeline_find($id);
@@ -972,7 +977,7 @@ function archive_timeline_update(string $id, array $fields): array
         throw new RuntimeException('Confidence must be high, medium, or low.');
     }
     $stmt = db()->prepare(
-        'UPDATE timeline_entries SET date_label=?, event=?, source_note=?, confidence=?, note=?, historical_date=?, historical_source=?, citation=? WHERE id=?'
+        'UPDATE timeline_entries SET date_label=?, event=?, source_note=?, confidence=?, note=?, historical_date=?, historical_source=?, disputed_date=?, disputed_source=?, citation=? WHERE id=?'
     );
     $stmt->execute([
         $dateLabel,
@@ -982,6 +987,8 @@ function archive_timeline_update(string $id, array $fields): array
         archive_trim_or_null($fields['note'] ?? null),
         archive_trim_or_null($fields['historical_date'] ?? null),
         archive_trim_or_null($fields['historical_source'] ?? null),
+        archive_trim_or_null($fields['disputed_date'] ?? null),
+        archive_trim_or_null($fields['disputed_source'] ?? null),
         archive_trim_or_null($fields['citation'] ?? null),
         $id,
     ]);
@@ -1361,7 +1368,7 @@ function archive_format_timeline_for_context(array $rows): string
         $out .= "- id: {$row['id']}\n";
         $out .= "  date: {$row['date_label']}\n";
         $out .= "  event: {$row['event']}\n";
-        foreach (['source_note', 'confidence', 'note', 'historical_date', 'historical_source', 'citation'] as $key) {
+        foreach (['source_note', 'confidence', 'note', 'historical_date', 'historical_source', 'disputed_date', 'disputed_source', 'citation'] as $key) {
             if (!empty($row[$key])) {
                 $out .= "  $key: {$row[$key]}\n";
             }

@@ -52,6 +52,8 @@ function archive_timeline_admin(array $row): array
         'note' => $row['note'],
         'historicalDate' => $row['historical_date'],
         'historicalSource' => $row['historical_source'],
+        'disputedDate' => $row['disputed_date'] ?? null,
+        'disputedSource' => $row['disputed_source'] ?? null,
         'citation' => $row['citation'],
         'createdAt' => $row['created_at'],
     ];

@@ -373,13 +373,27 @@
   function renderTimeline(items) {
     const el = document.getElementById("timelineList");
     el.innerHTML = items.map(t => {
-      const headline = t.historical_date || t.date_label;
-      const historicalNote = t.historical_date
-        ? `<div class="meta">Documented date, per external record — the testimony above dates this ${esc(t.date_label)} (see Sources &amp; Notes).</div>`
-        : "";
+      const documented = t.historical_date || t.date_label;
+      // A disputed date: two credible sources disagree. Show both, each
+      // with its source, rather than silently picking one.
+      const headline = t.disputed_date
+        ? `${esc(documented)} <span class="date-or">or</span> ${esc(t.disputed_date)} <span class="pill date-disputed-pill">Date disputed</span>`
+        : esc(documented);
+      let historicalNote = "";
+      if (t.disputed_date) {
+        const rows = [];
+        if (t.historical_date) {
+          rows.push(`<li><strong>${esc(t.historical_date)}</strong> — ${esc(t.historical_source || "external record")}</li>`);
+        }
+        rows.push(`<li><strong>${esc(t.disputed_date)}</strong> — ${esc(t.disputed_source || "another source")}</li>`);
+        rows.push(`<li><strong>${esc(t.date_label)}</strong> — the testimony, as remembered</li>`);
+        historicalNote = `<div class="date-dispute"><div class="date-dispute-title">Sources disagree on this date</div><ul>${rows.join("")}</ul></div>`;
+      } else if (t.historical_date) {
+        historicalNote = `<div class="meta">Documented date, per external record — the testimony above dates this ${esc(t.date_label)} (see Sources &amp; Notes).</div>`;
+      }
       return `
       <div class="card">
-        <h3>${esc(headline)}</h3>
+        <h3>${headline}</h3>
         <div class="meta">source: ${esc(t.source_note)} &middot; confidence: ${esc(t.confidence)}</div>
         ${historicalNote}
         ${t.citation ? `<div class="meta">source: ${esc(t.citation)}</div>` : ""}
@@ -392,7 +406,7 @@
   document.getElementById("timelineSearch").addEventListener("input", e => {
     const q = e.target.value.toLowerCase();
     renderTimeline(timelineData.filter(t =>
-      (t.event || "").toLowerCase().includes(q) || (t.date_label || "").toLowerCase().includes(q)
+      [t.event, t.date_label, t.historical_date, t.disputed_date].some(v => (v || "").toLowerCase().includes(q))
     ));
   });
 
